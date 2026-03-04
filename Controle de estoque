@@ -1,0 +1,22 @@
+const express = require("express")
+const fs = require("fs")
+const cors = require("cors")
+
+const app = express()
+
+app.use(express.json())
+app.use(cors())
+
+app.post("/salvar", (req,res)=>{
+
+const dados = req.body
+
+fs.writeFileSync("dados.json", JSON.stringify(dados,null,2))
+
+res.send("Dados salvos na rede com sucesso!")
+
+})
+
+app.listen(3000,()=>{
+console.log("Servidor rodando na porta 3000")
+})
